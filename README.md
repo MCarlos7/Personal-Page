@@ -10,8 +10,8 @@ My personal website developed with **React**. It showcases information about me,
 
 - React 19 (Create React App)
 - JavaScript, HTML, and CSS
-- Bootstrap and React Bootstrap
-- Framer Motion and React Icons
+- React Icons
+- Bilingual ES/EN (header toggle) and light/dark themes
 
 ---
 
@@ -31,4 +31,12 @@ npm run build
 npm run deploy
 ```
 
-The CV link expects `public/CV_CarlosMariscal.pdf`.
+`npm run deploy` pushes the `build/` folder to the `gh-pages` branch, which is
+what the live site serves — pushing to `main` alone does not publish changes.
+
+---
+
+## CV files
+
+The CV button downloads `public/CV-Carlos-Mariscal-ES.pdf` or
+`public/CV-Carlos-Mariscal-EN.pdf`, matching the active UI language.

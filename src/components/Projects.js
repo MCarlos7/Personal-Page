@@ -1,61 +1,119 @@
 import React from 'react';
 import { FiArrowUpRight } from 'react-icons/fi';
 import '../styles/Projects.css';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const projects = [
-  {
-    number: '01',
-    name: 'EnergIA',
-    type: 'EDUCACIÓN · EFICIENCIA ENERGÉTICA',
-    year: '2026',
-    description:
-      'Aplicación web responsive para acercar la eficiencia energética a más personas. Proyecto colaborativo entre CUCEI y consultores de IBM.',
-    stack: ['HTML5', 'CSS3', 'JavaScript'],
-    href: 'https://github.com/rogeliovc/EnergIA',
-    action: 'Ver en GitHub',
-    featured: true,
+const copy = {
+  es: {
+    eyebrow: '04 — PROYECTOS SELECCIONADOS',
+    headingTop: 'Ideas que toman',
+    headingBottom: 'forma y función.',
+    intro: 'Una selección de proyectos personales, académicos y colaborativos.',
+    techLabel: (name) => `Tecnologías de ${name}`,
+    projects: [
+      {
+        number: '01',
+        name: 'Anfitrión',
+        type: 'SAAS · GESTIÓN DE ESPACIOS',
+        year: '2025 — ACTUAL',
+        description:
+          'Aplicación web full stack en producción y mejora continua para administrar espacios de eventos (clientes, calendario de reservas, inventario y finanzas), con control de acceso por roles, pruebas automatizadas e integración continua.',
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'Supabase', 'Tailwind CSS', 'Vitest'],
+        href: 'https://anfitrion-one.vercel.app',
+        action: 'Visitar proyecto',
+        featured: true,
+      },
+      {
+        number: '02',
+        name: 'RAT-OUT',
+        type: 'VIDEOJUEGO 3D · UNITY',
+        year: '2026',
+        description:
+          'Videojuego 3D jugable en navegador y Windows a través de itch.io, con laberintos generados proceduralmente, modo individual y partidas multijugador 1v1 en línea.',
+        stack: ['Unity', 'C#', 'HTML5', 'Multijugador'],
+        href: 'https://b3tox.itch.io/rat-out',
+        action: 'Jugar en itch.io',
+        featured: false,
+      },
+      {
+        number: '03',
+        name: 'EnergIA',
+        type: 'EDUCACIÓN · EFICIENCIA ENERGÉTICA',
+        year: '2025',
+        description:
+          'Desarrollé como parte de un equipo, en una iniciativa de UdeG CUCEI, trabajando directamente con consultores de IBM para crear un sitio web interactivo que enseña eficiencia energética.',
+        stack: ['HTML5', 'CSS3', 'JavaScript'],
+        href: 'https://github.com/rogeliovc/EnergIA',
+        action: 'Ver en GitHub',
+        featured: false,
+      },
+    ],
   },
-  {
-    number: '02',
-    name: 'Anfitrión',
-    type: 'SAAS · GESTIÓN DE RECINTOS',
-    year: '2025',
-    description:
-      'Plataforma full stack para administrar recintos de eventos: calendario, inventario de rentas y consumibles, finanzas y acceso por roles.',
-    stack: ['Next.js', 'TypeScript', 'Prisma', 'Supabase', 'PostgreSQL'],
-    href: 'https://anfitrion-one.vercel.app',
-    action: 'Visitar proyecto',
-    featured: false,
+  en: {
+    eyebrow: '04 — SELECTED PROJECTS',
+    headingTop: 'Ideas that take',
+    headingBottom: 'shape and function.',
+    intro: 'A selection of personal, academic, and collaborative projects.',
+    techLabel: (name) => `Technologies of ${name}`,
+    projects: [
+      {
+        number: '01',
+        name: 'Anfitrion',
+        type: 'SAAS · VENUE MANAGEMENT',
+        year: '2025 — PRESENT',
+        description:
+          'Production full-stack web application, actively maintained, for managing event venues (clients, booking calendar, inventory, and finances) with role-based access control, automated tests, and continuous integration.',
+        stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'Supabase', 'Tailwind CSS', 'Vitest'],
+        href: 'https://anfitrion-one.vercel.app',
+        action: 'Visit project',
+        featured: true,
+      },
+      {
+        number: '02',
+        name: 'RAT-OUT',
+        type: '3D GAME · UNITY',
+        year: '2026',
+        description:
+          'Playable 3D game on itch.io for browser and Windows featuring procedurally generated mazes, single-player mode, and online 1v1 multiplayer matches.',
+        stack: ['Unity', 'C#', 'HTML5', 'Multiplayer'],
+        href: 'https://b3tox.itch.io/rat-out',
+        action: 'Play on itch.io',
+        featured: false,
+      },
+      {
+        number: '03',
+        name: 'EnergIA',
+        type: 'EDUCATION · ENERGY EFFICIENCY',
+        year: '2025',
+        description:
+          'Developed as part of a team within a UdeG CUCEI initiative, working directly with IBM consultants to create an interactive website that teaches energy efficiency.',
+        stack: ['HTML5', 'CSS3', 'JavaScript'],
+        href: 'https://github.com/rogeliovc/EnergIA',
+        action: 'View on GitHub',
+        featured: false,
+      },
+    ],
   },
-  {
-    number: '03',
-    name: 'ARM-VR Simulator',
-    type: 'UNITY · SIMULACIÓN 3D',
-    year: '2025',
-    description:
-      'Simulador de realidad virtual para entrenar y evaluar precisión y velocidad en tareas de manipulación. Proyecto final en equipo; modelé assets 3D.',
-    stack: ['Unity', 'C#', 'Blender'],
-    href: 'https://github.com/MCarlos7/ARM-VR',
-    action: 'Ver en GitHub',
-    featured: false,
-  },
-];
+};
 
 function Projects() {
+  const { lang } = useLanguage();
+  const t = copy[lang];
+
   return (
     <section className="content-section section-wrap" id="projects">
       <div className="section-heading">
-        <p className="eyebrow"><span className="eyebrow-mark" /> 04 — PROYECTOS SELECCIONADOS</p>
+        <p className="eyebrow"><span className="eyebrow-mark" /> {t.eyebrow}</p>
         <span className="section-index">04</span>
       </div>
 
       <div className="projects-intro">
-        <h2 className="display-heading">Ideas que toman<span>forma y función.</span></h2>
-        <p>Una selección de proyectos personales, académicos y colaborativos.</p>
+        <h2 className="display-heading">{t.headingTop}<span>{t.headingBottom}</span></h2>
+        <p>{t.intro}</p>
       </div>
 
       <div className="project-grid">
-        {projects.map((project) => (
+        {t.projects.map((project) => (
           <article
             className={`project-card${project.featured ? ' project-card-featured' : ''}`}
             key={project.number}
@@ -69,7 +127,7 @@ function Projects() {
               <h3>{project.name}</h3>
               <p className="project-description">{project.description}</p>
             </div>
-            <ul className="tag-list project-tags" aria-label={`Tecnologías de ${project.name}`}>
+            <ul className="tag-list project-tags" aria-label={t.techLabel(project.name)}>
               {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
             <a

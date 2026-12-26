@@ -8,10 +8,18 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Contact from './components/Contact';
 import './styles/App.css';
+import { useLanguage } from './i18n/LanguageContext';
 
 const sectionIds = ['home', 'about', 'experience', 'skills', 'projects', 'education', 'contact'];
 
+const footerCopy = {
+  es: { tagline: 'Diseñado y construido con intención · Guadalajara, MX', back: 'Volver arriba ↑', backLabel: 'Volver al inicio' },
+  en: { tagline: 'Designed and built with intent · Guadalajara, MX', back: 'Back to top ↑', backLabel: 'Back to top' },
+};
+
 function App() {
+  const { lang } = useLanguage();
+  const t = footerCopy[lang];
   const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
   const [activeSection, setActiveSection] = useState('home');
 
@@ -60,8 +68,8 @@ function App() {
       </main>
       <footer className="site-footer">
         <span>CARLOS MARISCAL</span>
-        <span>Diseñado y construido con intención · Guadalajara, MX</span>
-        <a href="#home" aria-label="Volver al inicio">Volver arriba ↑</a>
+        <span>{t.tagline}</span>
+        <a href="#home" aria-label={t.backLabel}>{t.back}</a>
       </footer>
     </div>
   );

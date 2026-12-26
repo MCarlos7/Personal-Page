@@ -43,10 +43,12 @@
 
 .contact-icon {
   display: grid;
-  width: 29px;
-  height: 29px;
+  width: 32px;
+  height: 32px;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 .contact-icon svg,
@@ -57,7 +59,11 @@
 
 .contact-label {
   color: var(--muted);
-  font-size: 0.76rem;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .contact-value {
@@ -80,8 +86,8 @@
 .contact-bottom {
   display: flex;
   justify-content: space-between;
-  gap: 18px;
-  padding-top: 17px;
+  gap: 16px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.62rem;

@@ -33,7 +33,8 @@
 
 .skill-number {
   padding-top: 4px;
-  color: var(--muted);
+  color: var(--text);
+  font-weight: 700;
 }
 
 .skill-group h3 {

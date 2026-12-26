@@ -68,7 +68,7 @@
 
 .education-extras > .eyebrow {
   margin-bottom: 24px;
-  color: color-mix(in srgb, var(--inverse-text) 75%, transparent);
+  color: #141414;
 }
 
 .extra-item {

@@ -53,7 +53,10 @@ a {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
 }
@@ -92,8 +95,9 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--text);
 }
 
 .section-ink .section-heading {
@@ -126,10 +130,27 @@ button:focus-visible {
 }
 
 .eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.section-ink .eyebrow {
+  background: var(--accent);
+  color: #141414;
+}
+
+.eyebrow .eyebrow-mark {
+  background: currentColor;
 }
 
 .eyebrow-mark,
@@ -159,7 +180,7 @@ button:focus-visible {
 .display-heading {
   margin: 0;
   font-size: clamp(2.5rem, 6.5vw, 5.7rem);
-  font-weight: 750;
+  font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.075em;
 }
@@ -187,8 +208,9 @@ button:focus-visible {
 }
 
 .button-dark {
-  background: var(--text);
-  color: var(--bg);
+  border-color: var(--inverse-bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 .button-dark:hover {
@@ -223,10 +245,11 @@ button:focus-visible {
 }
 
 .tag-list li {
-  padding: 7px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 2px;
-  color: var(--muted);
+  color: var(--text);
+  font-weight: 600;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.7rem;
 }
@@ -282,6 +305,10 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {

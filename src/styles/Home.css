@@ -42,8 +42,8 @@
 }
 
 .hero-copy .eyebrow {
-  margin-bottom: 26px;
-  color: var(--muted);
+  margin-bottom: 24px;
+  color: var(--inverse-text);
 }
 
 .hero-copy h1 {
@@ -59,8 +59,8 @@
   width: fit-content;
   margin-top: 12px;
   padding: 0.08em 0.12em 0.13em 0.06em;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--inverse-bg);
+  color: var(--inverse-text);
 }
 
 .hero-intro {
@@ -264,7 +264,7 @@
   }
 
   .hero-copy .eyebrow {
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
 
   .hero-copy h1 {
